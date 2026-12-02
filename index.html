@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07120d">
+<title>Rabin Studios — Minecraft Bedrock Add-ons</title>
+<style>
+:root{--bg:#17251a;--panel:#26352a;--panel2:#344638;--line:#53664c;--green:#62b832;--mint:#d5f2b5;--muted:#bdc7b2;--white:#f6f4df;--gold:#f2c14e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#3c7d35 0,transparent 38%),var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#17251add;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.08em}.logo{width:39px;height:39px;border-radius:12px;background:linear-gradient(145deg,#9bd45a,#4f8d2b);display:grid;place-items:center;color:#062311;font-weight:1000;font-size:21px;box-shadow:0 7px 25px #28d86b44}
+nav{display:flex;gap:24px;color:var(--muted);font-size:14px}nav a:hover{color:var(--mint)}
+.btn{border:0;border-radius:9px;padding:12px 17px;background:linear-gradient(180deg,#8ed34d,#4f9b2c);color:#14220f;border:1px solid #b4e779;box-shadow:inset 0 -3px 0 #356b20;font-weight:850;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.secondary{background:#4a3825;color:#f4e6c2;border:1px solid #80613c}.btn.ghost{background:transparent;color:var(--mint);border:1px solid var(--line)}
+.hero{padding:78px 0 56px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:38px}
+.eyebrow{color:var(--green);font-weight:800;letter-spacing:.18em;font-size:11px;text-transform:uppercase}
+h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-.055em;margin:17px 0 20px}.grad{background:linear-gradient(90deg,#fff,#8bffb1 65%,#4ad77e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;line-height:1.7;color:#b5cabb;max-width:590px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.hero-art{min-height:310px;border:1px solid #3d8054;border-radius:28px;background:linear-gradient(145deg,#163d26,#0b1c12 68%);position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 25px 80px #0008}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #6ce99733;border-radius:50%;width:310px;height:310px}.hero-art:after{width:230px;height:230px}
+.cube{width:128px;height:128px;position:relative;transform:rotate(-12deg);filter:drop-shadow(0 20px 22px #0008);z-index:1}
+.cube div{position:absolute;background:#70b94a;border:3px solid #3d2b1c}.cube .top{width:100px;height:100px;transform:rotate(45deg) skew(-10deg,-10deg);left:14px;top:-25px;background:#a8d96a}.cube .left{width:100px;height:100px;left:0;top:24px;transform:skewY(30deg);background:#79502e}.cube .right{width:100px;height:100px;right:0;top:24px;transform:skewY(-30deg);background:#9b6a3c}
+.art-label{position:absolute;bottom:22px;letter-spacing:.2em;font-size:10px;color:#b7f8ca}
+.stats{display:flex;gap:28px;margin-top:32px}.stat strong{display:block;font-size:22px}.stat span{color:var(--muted);font-size:12px}
+section{padding:42px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.section-head h2{font-size:30px;margin:8px 0 0;letter-spacing:-.04em}.section-head p{color:var(--muted);margin:0;font-size:13px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}.search{flex:1;min-width:210px}.field{width:100%;background:#26352a;border:1px solid #6c7652;color:var(--white);padding:13px 14px;border-radius:11px;outline:none}.field:focus{border-color:var(--green);box-shadow:0 0 0 3px #55e58a1c}
+select.field{width:auto;min-width:150px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(160deg,#344638,#202d22);border:1px solid #66754d;border-radius:12px;overflow:hidden;transition:.2s;box-shadow:0 6px 0 #49351f,0 12px 25px #0005}.card:hover{transform:translateY(-4px);border-color:#4ba96a}.cover{height:148px;background:linear-gradient(135deg,#4b91d1,#6ab0df 45%,#4d8c36);display:grid;place-items:center;position:relative;overflow:hidden}.cover:before{content:"";position:absolute;width:170px;height:170px;border:1px solid #a3ffbd33;transform:rotate(45deg)}.cover .symbol{font-size:48px;filter:drop-shadow(0 9px 10px #0007)}.tag{position:absolute;top:13px;left:13px;background:#071b10d9;color:#a7ffc0;border:1px solid #4b9861;padding:5px 9px;border-radius:99px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.card-body{padding:17px}.card h3{margin:0 0 8px;font-size:18px}.card p{margin:0;color:#a9bdaf;font-size:13px;line-height:1.55;min-height:40px}.meta{display:flex;gap:12px;color:#7f9b89;font-size:11px;margin:14px 0}.card-actions{display:flex;gap:9px}.card-actions .btn{flex:1;padding:10px;font-size:12px;text-align:center}
+.empty{padding:38px;text-align:center;border:1px dashed #31583d;border-radius:16px;color:var(--muted);grid-column:1/-1}
+.callout{border:1px solid #7c8b4d;background:linear-gradient(100deg,#405c32,#31432b);padding:25px;border-radius:20px;display:flex;justify-content:space-between;align-items:center;gap:20px}.callout h3{margin:0 0 6px}.callout p{margin:0;color:var(--muted);font-size:13px}
+footer{border-top:1px solid #ffffff12;margin-top:45px;padding:28px 0;color:#789182;font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:18px;z-index:30}.modal.show{display:grid}.dialog{width:min(560px,100%);max-height:90vh;overflow:auto;background:#0c1c12;border:1px solid #3b754c;border-radius:20px;padding:23px;box-shadow:0 30px 90px #000b}.dialog h2{margin:0 0 7px}.dialog p{color:var(--muted);font-size:13px;line-height:1.55}.formgrid{display:grid;gap:12px;margin:18px 0}.formgrid label{font-size:12px;color:#b5d2bf;display:grid;gap:7px}.row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}.notice{font-size:11px!important;color:#e8cf87!important;background:#3b3218;padding:10px;border-radius:9px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:54px}.hero-art{min-height:240px}.grid{grid-template-columns:repeat(2,1fr)}nav{gap:12px}.nav{height:66px}}
+@media(max-width:560px){nav a:not(:last-child){display:none}.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.callout{align-items:start;flex-direction:column}.stats{gap:18px}.brand{font-size:13px}}
+
+.showcase-wrap{padding-top:22px}
+.showcase-banner{position:relative;overflow:hidden;border-radius:24px;border:3px solid #35e96d;box-shadow:0 0 0 5px #0b2818,0 18px 55px #0009;isolation:isolate;animation:bannerFloat 5s ease-in-out infinite}
+.showcase-banner img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transform:scale(1.015);animation:bannerZoom 18s ease-in-out infinite alternate}
+.showcase-glow{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,#ffffff24 48%,transparent 65%);transform:translateX(-110%);animation:shine 7s ease-in-out infinite}
+.showcase-caption{text-align:center;color:#d5f2b5;font-size:11px;font-weight:900;letter-spacing:.22em;margin:13px 0 0;text-shadow:0 2px 12px #22cf60}
+.showcase-caption span{color:#f2c14e}
+@keyframes bannerFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes bannerZoom{from{transform:scale(1.015)}to{transform:scale(1.065)}}
+@keyframes shine{0%,55%{transform:translateX(-110%)}85%,100%{transform:translateX(110%)}}
+@media(max-width:560px){.showcase-wrap{padding-top:12px}.showcase-banner{border-radius:14px;border-width:2px}.showcase-caption{font-size:9px;letter-spacing:.13em}}
+@media(prefers-reduced-motion:reduce){.showcase-banner,.showcase-banner img,.showcase-glow{animation:none}}
+\n</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a class="brand" href="#"><span class="logo">R</span><span>RABIN STUDIOS</span></a>
+ <nav><a href="#home">Home</a><a href="#addons">Add-ons</a><a href="#about">About</a></nav>
+ <div style="display:flex;align-items:center;gap:10px"><span id="cloudStatus" style="font-size:11px;color:#f2c14e">Cloud setup required</span><button class="btn secondary" id="openAdmin">＋ Publish Mod</button></div>
+</div></header>
+<main>
+<div class="wrap">
+
+<section class="wrap showcase-wrap" aria-label="Rabin Studios Minecraft showcase">
+  <div class="showcase-banner">
+    <img src="assets/rabin-studios-minecraft-showcase.png" alt="Colorful blocky Minecraft-inspired Rabin Studios add-on website showcase">
+    <div class="showcase-glow"></div>
+  </div>
+  <div class="showcase-caption"><span>✦</span> EXPLORE • DOWNLOAD • PLAY <span>✦</span></div>
+</section>
+\n<section class="hero" id="home">
+ <div><div class="eyebrow">Independent Minecraft Creator Studio</div>
+ <h1>Upgrade your<br><span class="grad">Bedrock world.</span></h1>
+ <p class="lead">Discover add-ons made for new adventures. Explore the collection from Rabin Studios and download your next Minecraft Bedrock experience.</p>
+ <div class="actions"><a class="btn" href="#addons">Explore Add-ons ↓</a><button class="btn ghost" id="heroPublish">Publish an Add-on</button></div>
+ <div class="stats"><div class="stat"><strong id="addonCount">0</strong><span>ADD-ONS</span></div><div class="stat"><strong>BEDROCK</strong><span>EDITION</span></div><div class="stat"><strong>FREE</strong><span>TO EXPLORE</span></div></div></div>
+ <div class="hero-art"><div class="cube"><div class="top"></div><div class="left"></div><div class="right"></div></div><div class="art-label">BUILT FOR YOUR NEXT ADVENTURE</div></div>
+</section>
+<section id="addons">
+ <div class="section-head"><div><div class="eyebrow">The collection</div><h2>Latest Add-ons</h2></div><p>Find something new for your world.</p></div>
+ <div class="toolbar"><div class="search"><input class="field" id="search" placeholder="Search add-ons..."></div><select class="field" id="category"><option value="">All categories</option><option>Adventure</option><option>Nature</option><option>Utility</option><option>Visual</option><option>Other</option></select></div>
+ <div id="catalogNotice" class="notice" style="margin-bottom:14px">Community publishing requires the Supabase setup in the included guide. Until connected, this page is a preview.</div><div class="grid" id="addonGrid"></div>
+</section>
+<section id="about"><div class="callout"><div><div class="eyebrow">Made by Rabin Studio</div><h3>Your world. More possibilities.</h3><p>A home for Minecraft Bedrock add-ons, experiments and community creations.</p></div><button class="btn secondary" id="aboutPublish">＋ Add your mod</button></div></section>
+</div>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Rabin Studios. All rights reserved.</span><span>Not an official Minecraft website. Not approved by or associated with Mojang or Microsoft.</span></div></footer>
+
+
+<div class="modal" id="adminModal"><div class="dialog">
+ <div style="display:flex;justify-content:space-between;gap:15px;align-items:center">
+  <div><div class="eyebrow">Community Creator Portal</div><h2>Publish an Add-on</h2></div>
+  <button class="btn ghost" id="closeAdmin" aria-label="Close">✕</button>
+ </div>
+ <div id="creatorAuth">
+  <p>Sign in or create a free creator account to publish your Minecraft Bedrock add-ons for everyone.</p>
+  <div class="formgrid">
+   <label>Email address<input class="field" id="creatorEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
+   <label>Password<input class="field" id="creatorPassword" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters"></label>
+   <div class="row"><button class="btn secondary" id="creatorSignup" type="button">Create account</button><button class="btn" id="creatorLogin" type="button">Sign in</button></div>
+  </div>
+  <p class="notice">Account sign-up and public uploads become active after you connect your own Supabase project using the included setup guide. Do not share your password or service-role key.</p>
+ </div>
+ <div id="creatorPublish" style="display:none">
+  <p id="creatorStatus">Signed in.</p>
+  <div id="adminPanel" style="display:none;border:1px solid #80613c;border-radius:12px;padding:13px;margin:12px 0">
+   <h3 style="margin:0 0 8px">Owner Review Queue</h3>
+   <p>Only you, as the site owner, can approve or reject submitted add-ons.</p>
+   <div id="pendingList">Loading submissions…</div>
+  </div>
+  <form id="cloudPublishForm" class="formgrid">
+   <label>Add-on name<input class="field" id="cloudModName" required maxlength="60" placeholder="e.g. VividCraft Add-On"></label>
+   <label>Description<textarea class="field" id="cloudModDesc" required maxlength="220" rows="3" placeholder="Describe your add-on"></textarea></label>
+   <label>Category<select class="field" id="cloudModCategory"><option>Adventure</option><option>Nature</option><option>Utility</option><option>Visual</option><option>Other</option></select></label>
+   <label>Version<input class="field" id="cloudModVersion" maxlength="20" placeholder="1.0.0"></label>
+   <label>Pack file (.mcaddon, .mcpack, .zip)<input class="field" id="cloudModFile" type="file" accept=".mcaddon,.mcpack,.zip" required></label>
+   <div class="row"><button class="btn ghost" type="button" id="creatorLogout">Sign out</button><button class="btn" type="submit">Submit for owner review</button></div>
+  </form>
+ </div>
+ <p class="notice">Safety: uploads should be Minecraft add-ons you own or have permission to share. Files are public downloads once published; never upload private or harmful files.</p>
+</div></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let supabaseClient=null,currentUser=null,isAdmin=false,addons=[],pending=[];
+const configured=window.RABIN_SUPABASE&&window.RABIN_SUPABASE.url&&window.RABIN_SUPABASE.anonKey&&!window.RABIN_SUPABASE.url.includes("YOUR-PROJECT");
+if(configured&&window.supabase)supabaseClient=window.supabase.createClient(window.RABIN_SUPABASE.url,window.RABIN_SUPABASE.anonKey);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showModal(){$('adminModal').classList.add('show');refreshAuth()}
+function closeModal(){$('adminModal').classList.remove('show')}
+['openAdmin','heroPublish','aboutPublish'].forEach(id=>$(id).addEventListener('click',showModal));
+$('closeAdmin').addEventListener('click',closeModal);
+$('adminModal').addEventListener('click',e=>{if(e.target===$('adminModal'))closeModal()});
+function setStatus(msg,warn=false){$('cloudStatus').textContent=msg;$('cloudStatus').style.color=warn?'#f2c14e':'#b9ffd0'}
+function refreshAuth(){
+ $('creatorAuth').style.display=currentUser?'none':'block';
+ $('creatorPublish').style.display=currentUser?'block':'none';
+ if(currentUser)$('creatorStatus').textContent='Signed in as '+currentUser.email+' — '+(isAdmin?'Site Owner / Admin':'Community Creator');
+ $('adminPanel').style.display=isAdmin?'block':'none';
+}
+async function refreshSession(){
+ if(!supabaseClient){setStatus('Cloud setup required',true);$('catalogNotice').textContent='Connect Supabase using SETUP-GUIDE.txt and config.js. All community submissions require owner approval.';return}
+ const {data}=await supabaseClient.auth.getSession();currentUser=data.session?.user||null;
+ if(currentUser){const {data:adminFlag}=await supabaseClient.rpc('is_rabin_admin');isAdmin=!!adminFlag}else isAdmin=false;
+ refreshAuth();await loadAddons();if(isAdmin)await loadPending();setStatus('Owner approval enabled');
+}
+async function loadAddons(){
+ if(!supabaseClient){render([]);return}
+ const {data,error}=await supabaseClient.from('addons').select('id,name,description,category,version,storage_path,file_name,created_at').eq('status','approved').order('created_at',{ascending:false});
+ if(error){$('catalogNotice').textContent='Could not load catalogue: '+error.message;render([]);return}
+ addons=data||[];render(addons);$('catalogNotice').textContent=addons.length+' owner-approved community add-on(s) available.';
+}
+function render(items){
+ const q=$('search').value.toLowerCase(),cat=$('category').value;
+ const list=items.filter(a=>(!cat||a.category===cat)&&(`${a.name} ${a.description} ${a.category}`).toLowerCase().includes(q));
+ $('addonCount').textContent=items.length;
+ $('addonGrid').innerHTML=list.length?list.map(a=>`<article class="card"><div class="cover"><span class="tag">${esc(a.category)}</span><span class="symbol">🧩</span></div><div class="card-body"><h3>${esc(a.name)}</h3><p>${esc(a.description)}</p><div class="meta"><span>Version ${esc(a.version||'1.0')}</span><span>Bedrock Edition</span></div><div class="card-actions"><button class="btn" data-download="${esc(a.id)}">↓ Download</button></div></div></article>`).join(''):'<div class="empty">No approved add-ons yet. Community submissions appear here after owner review.</div>';
+ $('addonGrid').querySelectorAll('[data-download]').forEach(b=>b.addEventListener('click',()=>downloadAddon(b.dataset.download)));
+}
+async function signedDownload(item){
+ const {data,error}=await supabaseClient.storage.from('addon-files').createSignedUrl(item.storage_path,90);
+ if(error)throw error;
+ const a=document.createElement('a');a.href=data.signedUrl;a.download=item.file_name||'addon.mcaddon';a.target='_blank';document.body.appendChild(a);a.click();a.remove();
+}
+async function downloadAddon(id){const item=addons.find(a=>String(a.id)===String(id));if(!item)return;try{await signedDownload(item)}catch(e){alert('Download unavailable: '+e.message)}}
+async function loadPending(){
+ const {data,error}=await supabaseClient.from('addons').select('id,name,description,category,version,storage_path,file_name,owner_id,created_at').eq('status','pending').order('created_at',{ascending:true});
+ if(error){$('pendingList').textContent='Could not load review queue: '+error.message;return}
+ pending=data||[];
+ $('pendingList').innerHTML=pending.length?pending.map(a=>`<div style="border-top:1px solid #53664c;padding:12px 0"><b>${esc(a.name)}</b><div style="font-size:12px;color:#bdc7b2;margin:5px 0">${esc(a.description)} · ${esc(a.category)} · v${esc(a.version)}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" data-review-download="${a.id}">Download & test</button><button class="btn" data-approve="${a.id}">Approve & publish</button><button class="btn ghost" data-reject="${a.id}">Reject</button></div></div>`).join(''):'<p>No submissions waiting for review.</p>';
+ $('pendingList').querySelectorAll('[data-review-download]').forEach(b=>b.addEventListener('click',async()=>{const a=pending.find(x=>String(x.id)===b.dataset.reviewDownload);try{await signedDownload(a)}catch(e){alert('Review download failed: '+e.message)}}));
+ $('pendingList').querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click',()=>moderate(b.dataset.approve,'approved')));
+ $('pendingList').querySelectorAll('[data-reject]').forEach(b=>b.addEventListener('click',()=>moderate(b.dataset.reject,'rejected')));
+}
+async function moderate(id,status){
+ if(!isAdmin){alert('Only the site owner can review submissions.');return}
+ const {error}=await supabaseClient.from('addons').update({status}).eq('id',id);
+ if(error){alert('Review action failed: '+error.message);return}
+ await loadPending();await loadAddons();alert(status==='approved'?'Approved: the add-on is now public.':'Submission rejected; it will not appear publicly.');
+}
+$('creatorSignup').addEventListener('click',async()=>{
+ if(!supabaseClient){alert('Connect Supabase first. Follow SETUP-GUIDE.txt.');return}
+ const email=$('creatorEmail').value.trim(),password=$('creatorPassword').value;
+ if(!email||password.length<8){alert('Enter a valid email and password of at least 8 characters.');return}
+ const {data,error}=await supabaseClient.auth.signUp({email,password});
+ if(error){alert(error.message);return}
+ if(data.session){currentUser=data.session.user;isAdmin=false;refreshAuth();alert('Account created. You can submit add-ons for owner review.')}
+ else alert('Check your email to confirm your account, then sign in.');
+});
+$('creatorLogin').addEventListener('click',async()=>{
+ if(!supabaseClient){alert('Connect Supabase first. Follow SETUP-GUIDE.txt.');return}
+ const {data,error}=await supabaseClient.auth.signInWithPassword({email:$('creatorEmail').value.trim(),password:$('creatorPassword').value});
+ if(error){alert(error.message);return}
+ currentUser=data.user;const {data:flag}=await supabaseClient.rpc('is_rabin_admin');isAdmin=!!flag;refreshAuth();if(isAdmin)await loadPending();alert('Signed in successfully.');
+});
+$('creatorLogout').addEventListener('click',async()=>{await supabaseClient.auth.signOut();currentUser=null;isAdmin=false;refreshAuth()});
+$('cloudPublishForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!supabaseClient||!currentUser){alert('Please sign in first.');return}
+ const file=$('cloudModFile').files[0];if(!file)return;
+ const ext=file.name.split('.').pop().toLowerCase();if(!['mcaddon','mcpack','zip'].includes(ext)){alert('Only .mcaddon, .mcpack and .zip files are allowed.');return}
+ if(file.size>100*1024*1024){alert('File is larger than the 100 MB starter limit.');return}
+ const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_'),path=currentUser.id+'/'+crypto.randomUUID()+'-'+safe;
+ const {error:upErr}=await supabaseClient.storage.from('addon-files').upload(path,file,{upsert:false,contentType:'application/octet-stream'});
+ if(upErr){alert('Upload failed: '+upErr.message);return}
+ const row={owner_id:currentUser.id,name:$('cloudModName').value.trim(),description:$('cloudModDesc').value.trim(),category:$('cloudModCategory').value,version:$('cloudModVersion').value.trim()||'1.0',storage_path:path,file_name:file.name,status:'pending'};
+ const {error:dbErr}=await supabaseClient.from('addons').insert(row);
+ if(dbErr){await supabaseClient.storage.from('addon-files').remove([path]);alert('Submission failed: '+dbErr.message);return}
+ e.target.reset();closeModal();alert('Submitted for review. Your add-on will become public only after the Rabin Studios owner approves it.');
+});
+$('search').addEventListener('input',()=>render(addons));$('category').addEventListener('change',()=>render(addons));
+$('year').textContent=new Date().getFullYear();refreshSession();
+</script>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let supabaseClient=null, currentUser=null, addons=[];
+const configured = window.RABIN_SUPABASE && window.RABIN_SUPABASE.url &&
+                   window.RABIN_SUPABASE.anonKey &&
+                   !window.RABIN_SUPABASE.url.includes("YOUR-PROJECT");
+if(configured && window.supabase){
+  supabaseClient=window.supabase.createClient(window.RABIN_SUPABASE.url,window.RABIN_SUPABASE.anonKey);
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showModal(){ $('adminModal').classList.add('show'); refreshAuth() }
+function closeModal(){ $('adminModal').classList.remove('show') }
+['openAdmin','heroPublish','aboutPublish'].forEach(id=>$(id).addEventListener('click',showModal));
+$('closeAdmin').addEventListener('click',closeModal);
+$('adminModal').addEventListener('click',e=>{if(e.target===$('adminModal'))closeModal()});
+function setStatus(message, warning=false){
+ $('cloudStatus').textContent=message;
+ $('cloudStatus').style.color=warning?'#f2c14e':'#b9ffd0';
+}
+function refreshAuth(){
+ $('creatorAuth').style.display=currentUser?'none':'block';
+ $('creatorPublish').style.display=currentUser?'block':'none';
+ if(currentUser) $('creatorStatus').textContent='Signed in as '+currentUser.email;
+}
+async function refreshSession(){
+ if(!supabaseClient){setStatus('Cloud setup required',true);$('catalogNotice').textContent='Connect Supabase using SETUP-GUIDE.txt and config.js to enable community accounts and public uploads.';return}
+ const {data}=await supabaseClient.auth.getSession();
+ currentUser=data.session?.user||null;refreshAuth();
+ await loadAddons();
+ setStatus('Community uploads connected');
+}
+async function loadAddons(){
+ if(!supabaseClient){render([]);return}
+ const {data,error}=await supabaseClient.from('addons').select('id,name,description,category,version,storage_path,file_name,created_at').eq('status','published').order('created_at',{ascending:false});
+ if(error){$('catalogNotice').textContent='Could not load the public catalogue: '+error.message;render([]);return}
+ addons=data||[];render(addons);
+ $('catalogNotice').textContent=addons.length+' community add-on(s) published. Sign in to share your own!';
+}
+function render(items){
+ const q=$('search').value.toLowerCase(),cat=$('category').value;
+ const list=items.filter(a=>(!cat||a.category===cat)&&(`${a.name} ${a.description} ${a.category}`).toLowerCase().includes(q));
+ $('addonCount').textContent=items.length;
+ $('addonGrid').innerHTML=list.length?list.map(a=>`<article class="card"><div class="cover"><span class="tag">${esc(a.category)}</span><span class="symbol">🧩</span></div><div class="card-body"><h3>${esc(a.name)}</h3><p>${esc(a.description)}</p><div class="meta"><span>Version ${esc(a.version||'1.0')}</span><span>Bedrock Edition</span></div><div class="card-actions"><button class="btn" data-download="${esc(a.id)}">↓ Download</button></div></div></article>`).join(''):'<div class="empty">No community add-ons found. Be the first to publish one!</div>';
+ $('addonGrid').querySelectorAll('[data-download]').forEach(btn=>btn.addEventListener('click',()=>downloadAddon(btn.dataset.download)));
+}
+async function downloadAddon(id){
+ const item=addons.find(a=>String(a.id)===String(id));if(!item)return;
+ const {data,error}=await supabaseClient.storage.from('addon-files').createSignedUrl(item.storage_path,60);
+ if(error){alert('Download link unavailable: '+error.message);return}
+ const a=document.createElement('a');a.href=data.signedUrl;a.download=item.file_name||'addon.mcaddon';a.target='_blank';document.body.appendChild(a);a.click();a.remove();
+}
+$('creatorSignup').addEventListener('click',async()=>{
+ if(!supabaseClient){alert('First connect Supabase. Follow SETUP-GUIDE.txt in the ZIP.');return}
+ const email=$('creatorEmail').value.trim(),password=$('creatorPassword').value;
+ if(!email||password.length<6){alert('Enter a valid email and a password of at least 6 characters.');return}
+ const {data,error}=await supabaseClient.auth.signUp({email,password});
+ if(error){alert(error.message);return}
+ if(data.session){currentUser=data.session.user;refreshAuth();alert('Account created and signed in.')}
+ else alert('Check your email to confirm your account, then sign in.');
+});
+$('creatorLogin').addEventListener('click',async()=>{
+ if(!supabaseClient){alert('First connect Supabase. Follow SETUP-GUIDE.txt in the ZIP.');return}
+ const {data,error}=await supabaseClient.auth.signInWithPassword({email:$('creatorEmail').value.trim(),password:$('creatorPassword').value});
+ if(error){alert(error.message);return}
+ currentUser=data.user;refreshAuth();alert('Signed in successfully.');
+});
+$('creatorLogout').addEventListener('click',async()=>{await supabaseClient.auth.signOut();currentUser=null;refreshAuth()});
+$('cloudPublishForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!supabaseClient||!currentUser){alert('Please sign in first.');return}
+ const file=$('cloudModFile').files[0];if(!file)return;
+ const allowed=['mcaddon','mcpack','zip'],ext=file.name.split('.').pop().toLowerCase();
+ if(!allowed.includes(ext)){alert('Only .mcaddon, .mcpack and .zip files are allowed.');return}
+ if(file.size>100*1024*1024){alert('File is larger than the 100 MB starter limit.');return}
+ const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+ const path=currentUser.id+'/'+crypto.randomUUID()+'-'+safeName;
+ const {error:uploadError}=await supabaseClient.storage.from('addon-files').upload(path,file,{upsert:false,contentType:'application/octet-stream'});
+ if(uploadError){alert('Upload failed: '+uploadError.message);return}
+ const row={owner_id:currentUser.id,name:$('cloudModName').value.trim(),description:$('cloudModDesc').value.trim(),category:$('cloudModCategory').value,version:$('cloudModVersion').value.trim()||'1.0',storage_path:path,file_name:file.name,status:'published'};
+ const {error:insertError}=await supabaseClient.from('addons').insert(row);
+ if(insertError){
+   await supabaseClient.storage.from('addon-files').remove([path]);
+   alert('Could not publish: '+insertError.message);return;
+ }
+ e.target.reset();await loadAddons();closeModal();alert('Your add-on is now listed in the public Rabin Studios catalogue!');
+});
+$('search').addEventListener('input',()=>render(addons));
+$('category').addEventListener('change',()=>render(addons));
+$('year').textContent=new Date().getFullYear();
+refreshSession();
+</script>
+</body></html>
